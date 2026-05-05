@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>ULTRA-NEXUS 7 | САМЫЙ КРУТОЙ САЙТ В МИРЕ</title>
+    <style>
+        /* Кастомный крутой курсор */
+        * {
+            cursor: url('https://cursors-4u.net'), auto !important;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle, #1a1a2e, #16213e, #0f3460);
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        /* Аватарка в углу */
+        #user-avatar {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid #00f2fe;
+            display: none;
+            background: url('https://dicebear.com') center/cover;
+            box-shadow: 0 0 15px #00f2fe;
+            z-index: 100;
+        }
+
+        /* Главное "Окошко" */
+        #main-viewport {
+            width: 80vw;
+            height: 70vh;
+            margin: 5vh auto;
+            background: rgba(0, 0, 0, 0.8);
+            border: 4px solid #00f2fe;
+            border-radius: 20px;
+            box-shadow: 0 0 50px rgba(0, 242, 254, 0.5);
+            position: relative;
+            padding: 20px;
+            overflow-y: auto;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Навигация (60 вкладок) */
+        #tab-container {
+            display: flex;
+            overflow-x: auto;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px;
+            gap: 10px;
+        }
+
+        .tab-btn {
+            padding: 8px 15px;
+            background: #0f3460;
+            border: 1px solid #00f2fe;
+            color: #00f2fe;
+            white-space: nowrap;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .tab-btn:hover {
+            background: #00f2fe;
+            color: #000;
+            transform: scale(1.1);
+        }
+
+        /* Картинка без PNG (Чистый CSS - Алмаз) */
+        .css-art {
+            width: 100px;
+            height: 100px;
+            background: #00f2fe;
+            clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+            margin: 20px auto;
+            animation: rotate 3s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotateY(0deg); }
+            to { transform: rotateY(360deg); }
+        }
+
+        .hidden { display: none; }
+
+        input {
+            padding: 10px;
+            border-radius: 5px;
+            border: none;
+            margin: 5px;
+        }
+
+        .cool-btn {
+            background: linear-gradient(45deg, #ff00c1, #00fff0);
+            border: none;
+            padding: 10px 20px;
+            color: white;
+            font-weight: bold;
+            border-radius: 5px;
+            text-transform: uppercase;
+        }
+
+        /* 3D Студия (Эмуляция) */
+        #studio-3d {
+            width: 100%;
+            height: 300px;
+            background: #000;
+            perspective: 1000px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cube {
+            width: 100px;
+            height: 100px;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: spin 5s infinite linear;
+        }
+
+        .face {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: rgba(0, 242, 254, 0.3);
+            border: 2px solid #00f2fe;
+        }
+
+        @keyframes spin {
+            to { transform: rotateX(360deg) rotateY(360deg); }
+        }
+
+        .face.front  { transform: translateZ(50px); }
+        .face.back   { transform: rotateY(180deg) translateZ(50px); }
+        .face.top    { transform: rotateX(90deg) translateZ(50px); }
+        .face.bottom { transform: rotateX(-90deg) translateZ(50px); }
+        .face.right  { transform: rotateY(90deg) translateZ(50px); }
+        .face.left   { transform: rotateY(-90deg) translateZ(50px); }
+    </style>
+</head>
+<body>
+
+<div id="user-avatar"></div>
+
+<div id="tab-container">
+    <!-- Сгенерируем 60 вкладок через JS -->
+</div>
+
+<div id="main-viewport">
+    <!-- ВКЛАДКА 1: РЕГИСТРАЦИЯ -->
+    <div id="content-1" class="tab-content">
+        <h1>ДОБРО ПОЖАЛОВАТЬ В ULTRA-NEXUS 7</h1>
+        <p>Для тех, кому от 5 до 122 лет!</p>
+        <div class="css-art"></div>
+        <div id="auth-form">
+            <h3>Регистрация</h3>
+            <input type="text" placeholder="Придумай крутой ник" id="username"><br>
+            <input type="password" placeholder="Секретный пароль"><br>
+            <button class="cool-btn" onclick="login()">СОЗДАТЬ АККАУНТ</button>
+            <p style="font-size: 0.8em; cursor: pointer;" onclick="alert('Просто введи ник и нажми кнопку!')">Уже есть аккаунт?</p>
+        </div>
+    </div>
+
+    <!-- ВКЛАДКА 60: ТЕРМИНАЛ ТВОРЧЕСТВА -->
+    <div id="content-60" class="tab-content hidden">
+        <h2>ФИНАЛЬНАЯ СТАДИЯ: ТВОРЕЦ</h2>
+        <p>Выберите, что вы хотите создать:</p>
+        <button class="cool-btn" onclick="showChoice('проекты')">ПРОЕКТЫ</button>
+        <button class="cool-btn" onclick="showChoice('игры')">ИГРЫ</button>
+        <button class="cool-btn" onclick="showChoice('3D модели')">3D МОДЕЛИ</button>
+        
+        <div id="sub-choice" style="margin-top: 20px; padding: 15px; background: rgba(255,255,255,0.1); border-radius: 10px;" class="hidden">
+            <p id="choice-text"></p>
+            <button class="cool-btn" onclick="switchTab(59)">ПЕРЕЙТИ В 3D STUDIO</button>
+        </div>
+    </div>
+
+    <!-- ВКЛАДКА 59: 3D STUDIO -->
+    <div id="content-59" class="tab-content hidden">
+        <h2>3D STUDIO - VERSION 7.0</h2>
+        <div id="studio-3d">
+            <div class="cube">
+                <div class="face front"></div>
+                <div class="face back"></div>
+                <div class="face top"></div>
+                <div class="face bottom"></div>
+                <div class="face right"></div>
+                <div class="face left"></div>
+            </div>
+        </div>
+        <p>Вы находитесь в седьмой части проекта. Здесь можно создавать миры.</p>
+    </div>
+
+    <!-- ДИНАМИЧЕСКИЙ КОНТЕНТ ДЛЯ ОСТАЛЬНЫХ ВКЛАДОК -->
+    <div id="dynamic-content" class="tab-content hidden">
+        <h2 id="dyn-title"></h2>
+        <p id="dyn-text"></p>
+        <div class="css-art"></div>
+    </div>
+</div>
+
+<script>
+    // Генерируем 60 кнопок
+    const tabContainer = document.getElementById('tab-container');
+    for (let i = 1; i <= 60; i++) {
+        const btn = document.createElement('button');
+        btn.className = 'tab-btn';
+        btn.innerText = `Вкладка ${i}`;
+        btn.onclick = () => switchTab(i);
+        tabContainer.appendChild(btn);
+    }
+
+    function switchTab(tabNum) {
+        // Скрываем всё
+        document.querySelectorAll('.tab-content').forEach(div => div.classList.add('hidden'));
+        document.getElementById('dynamic-content').classList.add('hidden');
+
+        if (tabNum === 1) {
+            document.getElementById('content-1').classList.remove('hidden');
+        } else if (tabNum === 60) {
+            document.getElementById('content-60').classList.remove('hidden');
+        } else if (tabNum === 59) {
+            document.getElementById('content-59').classList.remove('hidden');
+        } else {
+            // Для всех остальных вкладок (2-58)
+            const dyn = document.getElementById('dynamic-content');
+            document.getElementById('dyn-title').innerText = `СЕКРЕТНАЯ ВКЛАДКА №${tabNum}`;
+            document.getElementById('dyn-text').innerText = `Это уникальное пространство №${tabNum}, где всё абсолютно по-другому! Тут Самая последняя технология обработки крутости.`;
+            dyn.classList.remove('hidden');
+        }
+    }
+
+    function login() {
+        const name = document.getElementById('username').value;
+        if (name) {
+            alert('ДОБРО ПОЖАЛОВАТЬ, ' + name + '! ТЕПЕРЬ ТЫ В СИСТЕМЕ.');
+            document.getElementById('user-avatar').style.display = 'block';
+            switchTab(2); // Сразу переключаем на другую вкладку
+        } else {
+            alert('Введи имя, герой!');
+        }
+    }
+
+    function showChoice(type) {
+        const sub = document.getElementById('sub-choice');
+        sub.classList.remove('hidden');
+        document.getElementById('choice-text').innerText = `Вы выбрали создание: ${type}. Отличный выбор для самого крутого пользователя!`;
+    }
+</script>
+
+</body>
+</html>
